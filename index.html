@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  Informativa sulla privacy di KeyVault, da pubblicare a un indirizzo pubblico
+  (per esempio GitHub Pages) e da indicare nella Google Play Console.
+  Prima di pubblicarla sostituire [NOME] e [EMAIL]; a ogni modifica aggiornare
+  la data in entrambe le lingue. Vedi docs/rilascio.md.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyVault – Informativa sulla privacy / Privacy Policy</title>
+<meta name="description" content="Informativa sulla privacy dell'app KeyVault. Privacy policy of the KeyVault app.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1d1f24;
+    --muted: #5b606b;
+    --accent: #3949ab;
+    --line: #e3e5ea;
+    --card: #f5f6f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171c;
+      --fg: #e7e9ee;
+      --muted: #a2a7b3;
+      --accent: #8c9eff;
+      --line: #2b2f38;
+      --card: #1d2027;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .brand { display: flex; align-items: center; gap: .75rem; }
+  .brand svg { flex: none; }
+  h1 { font-size: 1.6rem; margin: 0; line-height: 1.25; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+  nav { margin-top: .75rem; font-size: .95rem; }
+  nav a { margin-right: 1rem; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .summary { background: var(--card); border-radius: .5rem; padding: 1rem 1.25rem; }
+  .summary p { margin: 0; }
+  section.lang + section.lang { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.5rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .25rem 0; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="24" fill="#3949ab"/>
+        <path d="M54 18 82 29v23c0 19-12 32-28 38-16-6-28-19-28-38V29z" fill="#fff"/>
+        <g fill="#3949ab"><rect x="41" y="37" width="8" height="30"/>
+        <path d="M47 55 64 36h8L53 57zM51 50l21 17h-8L47 54z"/></g>
+      </svg>
+      <h1>KeyVault</h1>
+    </div>
+    <nav><a href="#it" hreflang="it">Italiano</a><a href="#en" hreflang="en">English</a></nav>
+  </header>
+
+  <section class="lang" id="it" lang="it">
+    <h1>Informativa sulla privacy</h1>
+    <p class="muted">Ultimo aggiornamento: 5 dicembre 2026</p>
+
+    <div class="summary">
+      <p><strong>In breve:</strong> KeyVault non raccoglie, non invia e non condivide alcun dato personale. Le casseforti restano cifrate sui tuoi dispositivi e si sincronizzano solo fra i dispositivi che hai abbinato tu, sulla rete di casa, senza passare da server su Internet.</p>
+    </div>
+
+    <h2>Chi sviluppa l'app</h2>
+    <p>KeyVault è un gestore di password per Windows e Android sviluppato da [NOME], persona fisica. Per domande su questa informativa: <a href="mailto:[EMAIL]">[EMAIL]</a>.</p>
+
+    <h2>Dati raccolti</h2>
+    <p>Nessuno. KeyVault non ha account né registrazione, non contiene pubblicità, strumenti di analisi o di statistica, e non invia segnalazioni di errore. Lo sviluppatore non riceve alcun dato da chi usa l'app.</p>
+
+    <h2>Dati salvati sul tuo dispositivo</h2>
+    <ul>
+      <li><strong>Casseforti:</strong> le voci (nomi, utenti, password, note, etichette) sono salvate in un file cifrato nella cartella privata dell'app. La chiave si ricava dalla master password con Argon2id; la cifratura è XChaCha20-Poly1305 (libreria libsodium).</li>
+      <li><strong>Master password:</strong> non viene mai salvata né trasmessa. Se la dimentichi, nessuno può recuperare la cassaforte.</li>
+      <li><strong>Identità del dispositivo e impostazioni:</strong> una chiave usata solo per l'abbinamento e la sincronizzazione, protetta dall'archivio sicuro del sistema (Android Keystore, protezione dati di Windows), e le preferenze dell'app.</li>
+      <li><strong>Sblocco rapido</strong> (se lo attivi): una chiave protetta dal sistema e sbloccabile solo con impronta, volto o Windows Hello. Il riconoscimento biometrico lo esegue il sistema operativo: l'app non riceve mai dati biometrici.</li>
+      <li><strong>Backup:</strong> su Android il backup automatico nel cloud dei dati dell'app è disattivato.</li>
+    </ul>
+
+    <h2>Sincronizzazione fra i tuoi dispositivi</h2>
+    <p>La sincronizzazione avviene solo sulla rete locale (Wi-Fi o Ethernet) e solo con i dispositivi che hai abbinato inquadrando un codice QR e confermando un codice di verifica. Il collegamento è cifrato da un capo all'altro (protocollo Noise) e i dati non passano da alcun server. Per farsi trovare, l'app annuncia sulla rete locale un servizio con un nome casuale, che non contiene il nome del dispositivo né dati delle casseforti.</p>
+
+    <h2>Autorizzazioni</h2>
+    <ul>
+      <li><strong>Fotocamera:</strong> solo per leggere il codice QR dell'abbinamento. Le immagini sono elaborate sul dispositivo, non vengono salvate né inviate.</li>
+      <li><strong>Rete</strong> (Internet, stato della rete, multicast): solo per trovare i dispositivi abbinati e sincronizzarsi con loro sulla rete locale. L'app non contatta server esterni.</li>
+      <li><strong>Biometria:</strong> per lo sblocco rapido, se lo attivi.</li>
+    </ul>
+
+    <h2>Appunti</h2>
+    <p>Quando copi una password, l'app la cancella dagli appunti dopo 30 secondi, se nel frattempo non hai copiato altro.</p>
+
+    <h2>Condivisione con terzi</h2>
+    <p>Nessuna. L'app non integra servizi di terze parti che raccolgono dati. Lo store da cui scarichi l'app (per esempio Google Play) tratta i propri dati secondo le sue norme, indipendentemente da KeyVault.</p>
+
+    <h2>Conservazione e cancellazione</h2>
+    <p>I dati restano solo sui tuoi dispositivi, finché non li cancelli. Su Android la disinstallazione dell'app li elimina. Su Windows la disinstallazione lascia le casseforti nella cartella <code>%APPDATA%\it.keyvault</code>, per non perderle per errore: per eliminarle cancella quella cartella. Poiché lo sviluppatore non possiede alcun tuo dato, non c'è nulla da chiedere di cancellare o esportare: l'esportazione della cassaforte è disponibile nell'app.</p>
+
+    <h2>Minori</h2>
+    <p>L'app non è rivolta ai minori di 13 anni e non raccoglie consapevolmente dati di nessuno, minori compresi.</p>
+
+    <h2>Modifiche</h2>
+    <p>Se l'informativa cambia, la nuova versione viene pubblicata a questo indirizzo con la data aggiornata.</p>
+  </section>
+
+  <section class="lang" id="en" lang="en">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: December 5, 2026</p>
+
+    <div class="summary">
+      <p><strong>In short:</strong> KeyVault does not collect, send or share any personal data. Your vaults stay encrypted on your devices and sync only between devices you have paired yourself, on your home network, without going through servers on the Internet.</p>
+    </div>
+
+    <h2>Who develops the app</h2>
+    <p>KeyVault is a password manager for Windows and Android developed by [NOME], an individual. For questions about this policy: <a href="mailto:[EMAIL]">[EMAIL]</a>.</p>
+
+    <h2>Data collected</h2>
+    <p>None. KeyVault has no accounts or sign-up, contains no ads, analytics or statistics tools, and sends no error reports. The developer receives no data from people who use the app.</p>
+
+    <h2>Data stored on your device</h2>
+    <ul>
+      <li><strong>Vaults:</strong> entries (names, usernames, passwords, notes, labels) are saved in an encrypted file in the app's private folder. The key is derived from the master password with Argon2id; encryption is XChaCha20-Poly1305 (libsodium library).</li>
+      <li><strong>Master password:</strong> it is never stored or transmitted. If you forget it, nobody can recover the vault.</li>
+      <li><strong>Device identity and settings:</strong> a key used only for pairing and syncing, protected by the system's secure storage (Android Keystore, Windows data protection), and the app's preferences.</li>
+      <li><strong>Quick unlock</strong> (if you turn it on): a key protected by the system that can be unlocked only with fingerprint, face or Windows Hello. Biometric recognition is performed by the operating system: the app never receives biometric data.</li>
+      <li><strong>Backup:</strong> on Android, automatic cloud backup of the app's data is turned off.</li>
+    </ul>
+
+    <h2>Syncing between your devices</h2>
+    <p>Syncing happens only on the local network (Wi-Fi or Ethernet) and only with devices you have paired by scanning a QR code and confirming a verification code. The connection is end-to-end encrypted (Noise protocol) and data never goes through any server. To be found, the app announces on the local network a service with a random name, which contains neither the device name nor any vault data.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Camera:</strong> only to read the pairing QR code. Images are processed on the device and are never saved or sent.</li>
+      <li><strong>Network</strong> (Internet, network state, multicast): only to find paired devices and sync with them on the local network. The app does not contact external servers.</li>
+      <li><strong>Biometrics:</strong> for quick unlock, if you turn it on.</li>
+    </ul>
+
+    <h2>Clipboard</h2>
+    <p>When you copy a password, the app clears it from the clipboard after 30 seconds, unless you have copied something else in the meantime.</p>
+
+    <h2>Sharing with third parties</h2>
+    <p>None. The app includes no third-party services that collect data. The store you download the app from (for example Google Play) handles its own data under its own policies, independently of KeyVault.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Data stays only on your devices until you delete it. On Android, uninstalling the app deletes it. On Windows, uninstalling leaves the vaults in the <code>%APPDATA%\it.keyvault</code> folder so they are not lost by mistake: delete that folder to remove them. Since the developer holds none of your data, there is nothing to request for deletion or export: vault export is available in the app.</p>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children under 13 and does not knowingly collect data from anyone, children included.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version is published at this address with an updated date.</p>
+  </section>
+</main>
+</body>
+</html>
